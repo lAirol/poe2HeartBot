@@ -1,0 +1,51 @@
+{
+  "name": "PoE2 RU 2560x1440 — Колодец душ",
+  "resolution": [2560, 1440],
+  "start_state": "ZONE_READY",
+  "regions": {
+    "stash_grid": {"x": 18, "y": 166, "width": 850, "height": 846},
+    "inventory_grid": {"x": 1697, "y": 788, "width": 840, "height": 355},
+    "well_panel": {"x": 448, "y": 220, "width": 780, "height": 825},
+    "well_item_slot": {"x": 750, "y": 340, "width": 160, "height": 300},
+    "choice_1": {"x": 500, "y": 657, "width": 665, "height": 105},
+    "choice_2": {"x": 500, "y": 764, "width": 665, "height": 105},
+    "choice_3": {"x": 500, "y": 870, "width": 665, "height": 105},
+    "minimap": {"x": 1300, "y": 120, "width": 270, "height": 250}
+  },
+  "points": {
+    "well_reveal_or_confirm": [835, 1018],
+    "teleport_well_of_souls": [2508, 752]
+  },
+  "references": {
+    "LOCAL_STASH_OPEN": [
+      "docs/screenshots/live_route/route_01.png",
+      "docs/screenshots/live_route/route_18.png",
+      "docs/screenshots/live_route/route_20_stash_full.png"
+    ],
+    "ZONE_READY": [
+      "docs/screenshots/live_route/route_05.png"
+    ],
+    "NAVIGATING_TO_WELL": [
+      "docs/screenshots/live_route/route_07.png"
+    ],
+    "WELL_LOADED": [
+      "docs/screenshots/live_route/route_06.png"
+    ],
+    "HEART_TOOLTIP": [
+      "docs/screenshots/live_route/route_11.png",
+      "docs/screenshots/live_route/route_13.png",
+      "docs/screenshots/live_route/route_16.png"
+    ],
+    "WELL_EMPTY": [
+      "docs/screenshots/live_route/route_08.png",
+      "docs/screenshots/live_route/route_17.png"
+    ],
+    "CHOICES_VISIBLE": [
+      "docs/screenshots/live_route/route_10.png",
+      "docs/screenshots/live_route/route_12.png",
+      "docs/screenshots/live_route/route_14.png",
+      "docs/screenshots/live_route/route_15.png"
+    ],
+    "TELEPORT": ["docs/screenshots/live_route/route_19.png"]
+  }
+}

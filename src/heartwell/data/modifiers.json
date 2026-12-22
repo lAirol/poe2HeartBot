@@ -1,0 +1,1156 @@
+[
+  {
+    "id": 1,
+    "kind": "Prefix",
+    "template": "(5—10)% chance to Aggravate Bleeding on targets you Hit with Attacks",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "attack",
+      "bleed"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 2,
+    "kind": "Prefix",
+    "template": "(5—8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence",
+    "min_value": 5,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "attack"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 3,
+    "kind": "Prefix",
+    "template": "(40—60)% increased Armour from Equipped Body Armour",
+    "min_value": 40,
+    "max_value": 60,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "armour"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 4,
+    "kind": "Prefix",
+    "template": "+(30—50)% Surpassing chance to Pierce a target",
+    "min_value": 30,
+    "max_value": 50,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 5,
+    "kind": "Prefix",
+    "template": "(10—15)% chance when a Charm is used to use another Charm without consuming Charges",
+    "min_value": 10,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "charm"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 6,
+    "kind": "Prefix",
+    "template": "Charms applied to you have (15—25)% increased Effect",
+    "min_value": 15,
+    "max_value": 25,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "charm"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 7,
+    "kind": "Prefix",
+    "template": "Recover (5—10)% of maximum Mana when a Charm is used",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana",
+      "charm"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 8,
+    "kind": "Prefix",
+    "template": "(15—25)% increased Culling Strike Threshold",
+    "min_value": 15,
+    "max_value": 25,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 9,
+    "kind": "Prefix",
+    "template": "Gain (9—15)% of Damage as Extra Lightning Damage",
+    "min_value": 9,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "lightning"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 10,
+    "kind": "Prefix",
+    "template": "Gain (7—13)% of Damage as Extra Chaos Damage",
+    "min_value": 7,
+    "max_value": 13,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "chaos"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 11,
+    "kind": "Prefix",
+    "template": "Gain (9—15)% of Damage as Extra Fire Damage",
+    "min_value": 9,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "fire"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 12,
+    "kind": "Prefix",
+    "template": "Gain (9—15)% of Damage as Extra Cold Damage",
+    "min_value": 9,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "cold"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 13,
+    "kind": "Prefix",
+    "template": "(15—25)% increased Damage while your Companion is in your Presence",
+    "min_value": 15,
+    "max_value": 25,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 14,
+    "kind": "Prefix",
+    "template": "(15—25)% increased Exposure Effect",
+    "min_value": 15,
+    "max_value": 25,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 15,
+    "kind": "Prefix",
+    "template": "(40—60)% increased Evasion Rating from Equipped Body Armour",
+    "min_value": 40,
+    "max_value": 60,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "armour"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 16,
+    "kind": "Prefix",
+    "template": "Regenerate (1—1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds",
+    "min_value": 1,
+    "max_value": 1.5,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life",
+      "flask"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 17,
+    "kind": "Prefix",
+    "template": "(10—18)% increased Cooldown Recovery Rate",
+    "min_value": 10,
+    "max_value": 18,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 18,
+    "kind": "Prefix",
+    "template": "(40—60)% increased Ice Crystal Life",
+    "min_value": 40,
+    "max_value": 60,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 19,
+    "kind": "Prefix",
+    "template": "(4—8)% increased Skill Speed",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 20,
+    "kind": "Prefix",
+    "template": "(15—25)% chance for Lightning Damage with Hits to be Lucky",
+    "min_value": 15,
+    "max_value": 25,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "lightning"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 21,
+    "kind": "Prefix",
+    "template": "(8—16)% increased Mana Cost Efficiency",
+    "min_value": 8,
+    "max_value": 16,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 22,
+    "kind": "Prefix",
+    "template": "(20—30)% increased Mana Regeneration Rate while moving",
+    "min_value": 20,
+    "max_value": 30,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 23,
+    "kind": "Prefix",
+    "template": "+1% to all Maximum Elemental Resistances",
+    "min_value": null,
+    "max_value": null,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 24,
+    "kind": "Prefix",
+    "template": "(40—60)% increased Energy Shield from Equipped Body Armour",
+    "min_value": 40,
+    "max_value": 60,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "armour",
+      "energy-shield"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 25,
+    "kind": "Prefix",
+    "template": "Minions gain (10—15)% of their maximum Life as Extra maximum Energy Shield",
+    "min_value": 10,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion",
+      "life",
+      "energy-shield"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 26,
+    "kind": "Prefix",
+    "template": "Minions Regenerate (1—3)% of maximum Life per second",
+    "min_value": 1,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion",
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 27,
+    "kind": "Prefix",
+    "template": "Minions Revive (5—10)% faster",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 28,
+    "kind": "Prefix",
+    "template": "(8—15)% of Leech is Instant",
+    "min_value": 8,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 29,
+    "kind": "Prefix",
+    "template": "(5—10)% of Physical Damage prevented Recouped as Life",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life",
+      "recoup"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 30,
+    "kind": "Prefix",
+    "template": "(8—14)% increased speed of Recoup Effects",
+    "min_value": 8,
+    "max_value": 14,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "recoup"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 31,
+    "kind": "Prefix",
+    "template": "Recover (2—4)% of maximum Life on Killing a Poisoned Enemy",
+    "min_value": 2,
+    "max_value": 4,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life",
+      "poison"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 32,
+    "kind": "Prefix",
+    "template": "(10—15)% increased Skill Effect Duration",
+    "min_value": 10,
+    "max_value": 15,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 33,
+    "kind": "Prefix",
+    "template": "+(2—4)% to Thorns Critical Hit Chance",
+    "min_value": 2,
+    "max_value": 4,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit",
+      "thorns"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 34,
+    "kind": "Prefix",
+    "template": "Gain Physical Thorns damage equal to (4—6)% of Item Armour on Equipped Body Armour",
+    "min_value": 4,
+    "max_value": 6,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "armour",
+      "thorns"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 35,
+    "kind": "Prefix",
+    "template": "(6—12)% chance for Trigger skills to refund half of Energy Spent",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 36,
+    "kind": "Suffix",
+    "template": "(4—8)% increased chance to inflict Ailments",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "ailment"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 37,
+    "kind": "Suffix",
+    "template": "Add (4—10)% of maximum Energy Shield to your Ailment Threshold",
+    "min_value": 4,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "energy-shield",
+      "ailment"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 38,
+    "kind": "Suffix",
+    "template": "(5—10)% chance to inflict Bleeding",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "bleed"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 39,
+    "kind": "Suffix",
+    "template": "(5—10)% chance to Poison on Hit",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "poison"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 40,
+    "kind": "Suffix",
+    "template": "(4—8)% increased Critical Hit Chance",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 41,
+    "kind": "Suffix",
+    "template": "(6—12)% increased Critical Damage Bonus",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 42,
+    "kind": "Suffix",
+    "template": "(2—3)% of Damage is taken from Mana before Life",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana",
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 43,
+    "kind": "Suffix",
+    "template": "Debuffs on you expire (4—8)% faster",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 44,
+    "kind": "Suffix",
+    "template": "Damaging Ailments deal damage (2—4)% faster",
+    "min_value": 2,
+    "max_value": 4,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "ailment"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 45,
+    "kind": "Suffix",
+    "template": "(4—8)% increased Flask Effect Duration",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "flask"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 46,
+    "kind": "Suffix",
+    "template": "Gain (1—2) Rage when Hit by an Enemy",
+    "min_value": 1,
+    "max_value": 2,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "rage"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 47,
+    "kind": "Suffix",
+    "template": "(2—3)% increased Cooldown Recovery Rate",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 48,
+    "kind": "Suffix",
+    "template": "(6—12)% increased Elemental Ailment Threshold",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "ailment"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 49,
+    "kind": "Suffix",
+    "template": "(2—3)% increased Attack Speed",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "attack"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 50,
+    "kind": "Suffix",
+    "template": "(2—3)% increased Cast Speed",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "spell"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 51,
+    "kind": "Suffix",
+    "template": "(4—8)% increased Flask Charges gained",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "flask"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 52,
+    "kind": "Suffix",
+    "template": "(5—10)% increased Stun Threshold",
+    "min_value": 5,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 53,
+    "kind": "Suffix",
+    "template": "(2—3)% of Skill Mana Costs Converted to Life Costs",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana",
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 54,
+    "kind": "Suffix",
+    "template": "(2—3)% of Damage taken Recouped as Life",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life",
+      "recoup"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 55,
+    "kind": "Suffix",
+    "template": "(6—12)% increased Life Regeneration rate",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 56,
+    "kind": "Suffix",
+    "template": "Recover (1—2)% of maximum Mana on Kill",
+    "min_value": 1,
+    "max_value": 2,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 57,
+    "kind": "Suffix",
+    "template": "(4—8)% increased Mana Regeneration Rate",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "mana"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 58,
+    "kind": "Suffix",
+    "template": "+1% to Maximum Cold Resistance",
+    "min_value": null,
+    "max_value": null,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "cold"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 59,
+    "kind": "Suffix",
+    "template": "+1% to Maximum Fire Resistance",
+    "min_value": null,
+    "max_value": null,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "fire"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 60,
+    "kind": "Suffix",
+    "template": "Recover (1—2)% of maximum Life on Kill",
+    "min_value": 1,
+    "max_value": 2,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "life"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 61,
+    "kind": "Suffix",
+    "template": "+1% to Maximum Lightning Resistance",
+    "min_value": null,
+    "max_value": null,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "lightning"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 62,
+    "kind": "Suffix",
+    "template": "Minions have (2—3)% increased Attack and Cast Speed",
+    "min_value": 2,
+    "max_value": 3,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion",
+      "attack",
+      "spell"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 63,
+    "kind": "Suffix",
+    "template": "Minions have (6—12)% increased Critical Hit Chance",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit",
+      "minion"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 64,
+    "kind": "Suffix",
+    "template": "Minions have +(3—4)% to all Elemental Resistances",
+    "min_value": 3,
+    "max_value": 4,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 65,
+    "kind": "Suffix",
+    "template": "Minions have (3—12)% additional Physical Damage Reduction",
+    "min_value": 3,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "minion"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 66,
+    "kind": "Suffix",
+    "template": "(1—2)% increased Movement Speed",
+    "min_value": 1,
+    "max_value": 2,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "speed"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 67,
+    "kind": "Suffix",
+    "template": "Gain 1 Rage on Melee Hit",
+    "min_value": null,
+    "max_value": null,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "rage"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 68,
+    "kind": "Suffix",
+    "template": "(3—8)% increased Skill Effect Duration",
+    "min_value": 3,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 69,
+    "kind": "Suffix",
+    "template": "(10—5)% reduced Slowing Potency of Debuffs on You",
+    "min_value": 10,
+    "max_value": 5,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 70,
+    "kind": "Suffix",
+    "template": "(4—8)% increased Critical Hit Chance for Spells",
+    "min_value": 4,
+    "max_value": 8,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 71,
+    "kind": "Suffix",
+    "template": "(6—12)% increased Critical Spell Damage Bonus",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "crit"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 72,
+    "kind": "Suffix",
+    "template": "(6—12)% increased Stun Buildup",
+    "min_value": 6,
+    "max_value": 12,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  },
+  {
+    "id": 73,
+    "kind": "Suffix",
+    "template": "Add (4—10)% of maximum Energy Shield to your Stun Threshold",
+    "min_value": 4,
+    "max_value": 10,
+    "stages": null,
+    "weight": null,
+    "market_score": 0,
+    "tags": [
+      "energy-shield"
+    ],
+    "source_url": "https://poe2db.tw/us/Heart_of_the_Well",
+    "source_date": "2026-12-19",
+    "confidence": "confirmed"
+  }
+]
