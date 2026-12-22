@@ -63,6 +63,7 @@ class Trip:
 
     first_extra: bool = False
     previous_ids: list[int] = field(default_factory=list)
+    trial_source_slot: int | None = None
 
     def save(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -98,6 +99,15 @@ class Trip:
                 and all(type(mid) is int and 1 <= mid <= 73 for mid in trip.previous_ids)
                 and type(trip.remaining) is int
                 and 0 <= trip.remaining <= 144
+                and (
+                    trip.trial_source_slot is None
+                    or (
+                        trip.remaining <= 1
+                        and type(trip.trial_source_slot) is int
+                        and 0 <= trip.trial_source_slot < len(cfg.source_map)
+                        and cfg.source_map[trip.trial_source_slot] in "AH"
+                    )
+                )
                 and type(trip.shortage) is int
                 and 0 <= trip.shortage <= 576
                 and isinstance(trip.slots, list)

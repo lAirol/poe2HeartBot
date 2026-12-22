@@ -125,5 +125,6 @@
   "speed": 3.0,
   "last_requires_first_extra": true,
   "prefer_pairs": true,
-  "higher_extra_first": true
+  "higher_extra_first": true,
+  "resolution": "2560x1440"
 }

@@ -14,6 +14,7 @@ from .capture import capture_monitor
 from .catalog import load_catalog
 from .controller import CraftController
 from .decision import DecisionEngine
+from .display import FULL_HD, REFERENCE, ClientArea, reference_canvas
 from .observer import ScreenObserver
 from .simulator import WellSimulator
 
@@ -86,8 +87,18 @@ def main() -> int:
     mode.add_argument("--observe", action="store_true", help="observe the live screen read-only")
     mode.add_argument("--live", action="store_true", help="send real input, ask before rolls")
     mode.add_argument("--check-file", type=Path, help="check a saved stash frame without input")
+    mode.add_argument("--inspect-frame", type=Path, help="diagnose a native game screenshot")
+    mode.add_argument(
+        "--capture-client",
+        type=Path,
+        metavar="PNG",
+        help="save the focused game client without input",
+    )
     parser.add_argument("--settings", type=Path, default=Path("config/bot.json"))
     live_mode = parser.add_mutually_exclusive_group()
+    parser.add_argument(
+        "--trial-full-hd", action="store_true", help="calibration cycle on one Heart at 1920×1080"
+    )
     live_mode.add_argument(
         "--all", action="store_true", help="process the whole source tab with review"
     )
@@ -112,7 +123,17 @@ def main() -> int:
     parser.add_argument("--interval", type=float, default=0.75)
     parser.add_argument("--save-frame", type=Path, help="save the next captured frame")
     args = parser.parse_args()
-    batch = args.all or args.resume_batch
+    batch = args.all or args.resume_batch or args.trial_full_hd
+    if args.trial_full_hd and (
+        not args.live
+        or args.auto
+        or args.custom
+        or args.all
+        or args.prepared
+        or args.resume_well
+        or args.next
+    ):
+        parser.error("--trial-full-hd requires --live and only supports --resume-batch")
     if args.next and not args.resume_batch:
         parser.error("--next requires --live --resume-batch")
     if (args.auto or args.custom) and not batch:
@@ -121,16 +142,46 @@ def main() -> int:
         parser.error("--all and --resume-batch require --live without --limit")
     if args.limit is None:
         args.limit = 1
-    if args.live or args.check_file:
-        from .batch import Settings
+    if args.live or args.check_file or args.inspect_frame or args.capture_client:
+        from .batch import LIVE_RESOLUTION, Settings
         from .bot import Bot
         from .game_vision import PACK, STASH, GameVision, load_image, require
 
         try:
+            if args.capture_client:
+                from .windows import WindowsGame
+
+                if sys.platform != "win32" or args.capture_client.suffix.lower() != ".png":
+                    parser.error("--capture-client requires Windows and a .png output path")
+                frame = WindowsGame(resolution=None).native_frame()
+                ok, data = cv2.imencode(".png", frame)
+                require(ok, "Не удалось записать PNG")
+                args.capture_client.parent.mkdir(parents=True, exist_ok=True)
+                with args.capture_client.open("xb") as output:
+                    output.write(data.tobytes())
+                print(
+                    f"Снимок клиента {frame.shape[1]}×{frame.shape[0]} сохранён в {args.capture_client}"
+                )
+                return 0
             cfg = Settings.load(args.settings)
-            vision = GameVision()
+            if args.inspect_frame:
+                from .diagnostics import inspect_frame
+
+                inspect_frame(load_image(args.inspect_frame), cfg)
+                return 0
+            if args.trial_full_hd:
+                cfg = replace(cfg, resolution="1920x1080")
+            elif args.live and cfg.resolution != LIVE_RESOLUTION:
+                raise ValueError(
+                    f"Для запуска в {cfg.resolution} нужна калибровка. Доступно 2560×1440."
+                )
             if args.check_file:
                 frame = load_image(args.check_file)
+                if frame.shape[1::-1] not in (FULL_HD, REFERENCE):
+                    frame = reference_canvas(frame)
+                area = ClientArea(0, 0, *frame.shape[1::-1])
+                frame = area.normalize(frame)
+                vision = GameVision(size=area.size)
                 require(vision.panel(frame) == "stash", "Нужен снимок открытого тайника")
                 print("Положение", vision.position(frame))
                 for name, grid in (("Тайник", STASH), ("Инвентарь", PACK)):
@@ -148,6 +199,8 @@ def main() -> int:
             if sys.platform != "win32" or args.limit < 1:
                 parser.error("--live requires Windows and --limit >= 1")
             from .windows import WindowsGame
+
+            vision = GameVision(size=FULL_HD) if args.trial_full_hd else GameVision()
 
             Path("logs").mkdir(exist_ok=True)
             logging.basicConfig(
@@ -188,13 +241,15 @@ def main() -> int:
                     cfg.speed,
                     sorted(cfg.prompts),
                 )
-                bot = FullCycle(WindowsGame(speed=cfg.speed), cfg, vision, review)
+                bot = FullCycle(
+                    WindowsGame(speed=cfg.speed, resolution=cfg.resolution), cfg, vision, review
+                )
                 if args.next:
                     done = bot.run_next()
                     logger.info("Обработано у Колодца %d", done)
                     print("Обработано у Колодца", done)
                     return 0
-                done = bot.run_all(args.resume_batch)
+                done = bot.run_all(args.resume_batch, single_heart=args.trial_full_hd)
             else:
                 require(
                     cfg.layout == Settings(cfg.source, cfg.destination).layout,

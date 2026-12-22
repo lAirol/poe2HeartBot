@@ -15,6 +15,13 @@ DESTINATION = "H" * 144
 INVENTORY = "A" * 60
 QUESTIONS = ("start", "shortage", "reveal", "choice", "reroll", "confirm")
 PROMPT_MODES = ("manual", "auto", "custom")
+LIVE_RESOLUTION = "2560x1440"
+RESOLUTIONS = {
+    LIVE_RESOLUTION: "2560×1440 · QHD",
+    "1920x1080": "1920×1080 · Full HD",
+    "1920x1200": "1920×1200 · 16:10",
+    "2560x1600": "2560×1600 · 16:10",
+}
 
 
 def allowed(grid, layout, role):
@@ -44,8 +51,11 @@ class Settings:
     last_requires_first_extra: bool = True
     prefer_pairs: bool = False
     higher_extra_first: bool = False
+    resolution: str = LIVE_RESOLUTION
 
     def __post_init__(self):
+        if not isinstance(self.resolution, str) or self.resolution not in RESOLUTIONS:
+            raise ValueError("Неизвестное разрешение игры")
         if self.prompt_mode not in PROMPT_MODES:
             raise ValueError("Неизвестный режим подтверждений")
         if not isinstance(self.questions, (list, tuple)) or any(

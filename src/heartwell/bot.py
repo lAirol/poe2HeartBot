@@ -16,6 +16,8 @@ from .party import plan_load
 
 logger = logging.getLogger(__name__)
 FIRST_THROW_TIMEOUT = 15.0
+# Clear of both grids, the Well controls and the equipment slots above the backpack.
+TRANSFER_PARK = (1430, 1050)
 
 
 def signature(offers):
@@ -84,12 +86,39 @@ class Bot:
             f"Нельзя перенести {src} → {dst}",
         )
         self.game.click(src)
-        self.clear()
-        held = self.screen(panel)
-        require(
-            self.v.item(held, src) == "empty" and self.v.item(held, dst) == "empty",
-            "Не удалось взять предмет, проверьте курсор",
-        )
+        self.game.move(TRANSFER_PARK)
+        for attempt in range(7):
+            held = self.screen(panel)
+            source, target = self.v.item(held, src), self.v.item(held, dst)
+            if source == target == "empty":
+                break
+            if (
+                source == "other"
+                and target == "empty"
+                and self.v.picked_up_at_cursor(before, held, TRANSFER_PARK, kind)
+            ):
+                logger.info("Взятие подтверждено по значку предмета на курсоре")
+                break
+            if (
+                attempt == 6
+                or target in ("heart", "omen")
+                or source not in (kind, "other", "empty")
+            ):
+                if isinstance(self.v, GameVision):
+                    self.v.save_failed_pickup(before, held, src, dst, TRANSFER_PARK)
+                raise SafetyError(
+                    f"Взятие предмета не подтверждено: исходная {src} — {source}, "
+                    f"целевая {dst} — {target}. Если предмет на курсоре, верните его "
+                    f"в исходную ячейку перед продолжением."
+                )
+            if attempt == 0:
+                logger.info("Жду обновления ячеек после взятия: %s → %s", source, target)
+            self.game.pause(0.2)
+        if panel == "stash":
+            require(
+                self.v.active_tab(held) == self.v.active_tab(before),
+                "Вкладка изменилась во время переноса",
+            )
         self.game.click(dst)
         self.clear()
         for _, last in self.well_polls(1, 0.2, allow_animation=dst == WELL):

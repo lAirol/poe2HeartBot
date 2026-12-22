@@ -12,6 +12,7 @@ import numpy as np
 
 from .catalog import load_catalog
 from .controller import SafetyError
+from .display import FULL_HD, REFERENCE, ClientArea, reference_canvas
 from .vision import ChoiceRecognizer, load_image, tesseract_ocr
 
 WELL = (836, 489)
@@ -60,11 +61,20 @@ def tab_mask(image, left, right):
 
 
 class GameVision:
-    def __init__(self, folder=FRAMES):
+    def __init__(self, folder=FRAMES, *, size=REFERENCE):
+        area = ClientArea(0, 0, *size)
+        area.check_layout()
+        self.full_hd = size == FULL_HD
+
         def read(n):
             path = next(folder.glob(f"route_{n:02}*.png"), None)
             require(path is not None, f"Отсутствует эталон route_{n:02}")
-            return load_image(path)
+            image = load_image(path)
+            if self.full_hd:
+                # Match the bandwidth of the smaller HUD before cropping the template.
+                native = cv2.resize(reference_canvas(image), size, interpolation=cv2.INTER_AREA)
+                image = area.normalize(native)
+            return image
 
         def crop(n, x, y, w, h):
             return read(n)[y : y + h, x : x + w].copy()
@@ -137,11 +147,36 @@ class GameVision:
     def cells(self, image, grid, item):
         return [p for p in grid if self.item(image, p) == item]
 
+    def picked_up_at_cursor(self, before, held, point, kind):
+        x, y = point
+        # The carried icon can be offset from the mouse hotspot by half a cell.
+        area = np.s_[y - 70 : y + 71, x - 70 : x + 71]
+        icon = {"heart": self.heart, "omen": self.omen}[kind]
+        return locate(held[area], icon) is not None and locate(before[area], icon) is None
+
+    def save_failed_pickup(self, before, held, src, dst, cursor):
+        # Columns: source, destination, parked cursor. Rows: before and after the click.
+        rows = []
+        for image in (before, held):
+            rows.append(
+                np.hstack([image[y - 44 : y + 44, x - 44 : x + 44] for x, y in (src, dst, cursor)])
+            )
+        try:
+            path = Path("logs/last-pickup-error.png")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            ok, data = cv2.imencode(".png", np.vstack(rows))
+            if ok:
+                path.write_bytes(data.tobytes())
+                logger.info("Снимок ячеек до и после взятия сохранён в %s", path)
+        except (OSError, cv2.error) as exc:
+            logger.warning("Не удалось сохранить снимок ячеек: %s", exc)
+
     def stack(self, image, point):
         require(self.item(image, point) == "omen", "Предзнаменование не найдено")
         x, y = point
         roi = image[y - 32 : y - 11, x - 33 : x - 12]
-        digits = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) >= 195
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+        digits = gray >= (165 if self.full_hd else 195)
         if not digits.any():
             return 1
         # A single thin "1" can be read as a seven or blank by Tesseract.
@@ -239,10 +274,18 @@ class GameVision:
             return [found[n.strip().casefold()] for n in names]
         for i in range(11):
             y = round(124 + i * 31.5)
-            mask = cv2.inRange(image[y : y + 29, 918:1035], (80, 140, 165), (210, 255, 255))
+            region = image[y : y + 29, 918:1035]
+            if self.full_hd:
+                b, g, r = cv2.split(region.astype("int16"))
+                mask = ((r > 135) & (g > 108) & (r > b + 28) & (g > b + 15)).astype("uint8") * 255
+            else:
+                mask = cv2.inRange(region, (80, 140, 165), (210, 255, 255))
             if mask.sum() < 2000:
                 continue
-            label = tesseract_ocr(255 - cv2.resize(mask, None, fx=3, fy=3))
+            if self.full_hd:
+                label = tesseract_ocr(255 - cv2.resize(mask, None, fx=4, fy=4), config="--psm 7")
+            else:
+                label = tesseract_ocr(255 - cv2.resize(mask, None, fx=3, fy=3))
             key = re.sub(r"^[^\w]+", "", label).strip().casefold()
             if key in wanted:
                 require(key not in found, "Повтор названия вкладки")

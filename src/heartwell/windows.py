@@ -10,12 +10,14 @@ from math import hypot, sin, tau
 
 from .capture import capture_region
 from .controller import SafetyError
+from .display import REFERENCE, ClientArea
 from .game_vision import require
 
 logger = logging.getLogger(__name__)
+REFERENCE_AREA = ClientArea(0, 0, *REFERENCE)
 
 
-def cursor_path(start, target, rng=random):
+def cursor_path(start, target, rng=random, *, area=REFERENCE_AREA):
     """Vary the curve and speed while keeping both endpoints exact."""
     x, y = start
     dx, dy = target[0] - x, target[1] - y
@@ -35,8 +37,8 @@ def cursor_path(start, target, rng=random):
         s = t**3 * (10 - 15 * t + 6 * t * t)
         arc = 4 * s * (1 - s) * (bend * (0.7 + 0.6 * t) + wobble * sin(2 * tau * t + phase))
         point = (
-            min(2559, max(0, round(x + dx * s - dy * arc))),
-            min(1439, max(0, round(y + dy * s + dx * arc))),
+            min(area.left + area.width - 1, max(area.left, round(x + dx * s - dy * arc))),
+            min(area.top + area.height - 1, max(area.top, round(y + dy * s + dx * arc))),
         )
         if point != last:
             yield duration * t, point
@@ -67,19 +69,38 @@ def hover_exit(point):
     return point
 
 
+class MonitorInfo(ctypes.Structure):
+    _fields_ = [
+        ("size", wintypes.DWORD),
+        ("monitor", wintypes.RECT),
+        ("work", wintypes.RECT),
+        ("flags", wintypes.DWORD),
+    ]
+
+
 class WindowsGame:
     speed = 1.0
 
-    def __init__(self, *, speed=1.0):
+    def __init__(self, *, speed=1.0, resolution="2560x1440"):
         self.speed = speed
+        self.resolution = resolution
+        self.area = None
         self.api = ctypes.WinDLL("user32", use_last_error=True)
         u = self.api
-        u.SetProcessDPIAware()
+        if hasattr(u, "SetThreadDpiAwarenessContext"):
+            require(
+                u.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4)), "Не задан DPI игрового окна"
+            )
+        else:
+            u.SetProcessDPIAware()
         u.GetForegroundWindow.restype = wintypes.HWND
         u.SetForegroundWindow.argtypes = [wintypes.HWND]
         u.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
         u.GetClientRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
         u.ClientToScreen.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.POINT)]
+        u.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
+        u.MonitorFromWindow.restype = wintypes.HANDLE
+        u.GetMonitorInfoW.argtypes = [wintypes.HANDLE, ctypes.POINTER(MonitorInfo)]
         u.GetAsyncKeyState.restype = ctypes.c_short
         for key in (0x77, 0x1B):
             u.GetAsyncKeyState(key)
@@ -102,6 +123,9 @@ class WindowsGame:
             self.api.GetWindowTextW(h, title, 256)
             if title.value == "Path of Exile 2" and (not self.window or self.window == h):
                 self.window = h
+                if self.resolution is None:  # Native screenshot, no mouse or keyboard actions.
+                    self.check()
+                    return
                 # Let the user finish releasing the dialog button before a new move.
                 for _ in range(20):
                     pos = self.cursor()
@@ -121,17 +145,39 @@ class WindowsGame:
         if any(self.api.GetAsyncKeyState(key) & 0x8001 for key in (0x77, 0x1B)):
             raise SafetyError("Остановлено игроком")
 
+    def client_area(self):
+        u = self.api
+        rect, origin = wintypes.RECT(), wintypes.POINT()
+        require(
+            u.GetClientRect(self.window, ctypes.byref(rect))
+            and u.ClientToScreen(self.window, ctypes.byref(origin)),
+            "Не удалось определить границы клиента",
+        )
+        area = ClientArea(origin.x, origin.y, rect.right, rect.bottom)
+        info = MonitorInfo()
+        info.size = ctypes.sizeof(info)
+        require(
+            u.GetMonitorInfoW(u.MonitorFromWindow(self.window, 0), ctypes.byref(info))
+            and info.monitor.left <= area.left < area.left + area.width <= info.monitor.right
+            and info.monitor.top <= area.top < area.top + area.height <= info.monitor.bottom,
+            "Игровой клиент должен быть полностью виден на одном мониторе",
+        )
+        return area
+
     def check(self):
         self.stop_check()
         u = self.api
         require(u.GetForegroundWindow() == self.window, "Игра потеряла фокус")
-        rect, origin = wintypes.RECT(), wintypes.POINT()
+        area = self.client_area()
+        actual = f"{area.width}x{area.height}"
         require(
-            u.GetClientRect(self.window, ctypes.byref(rect))
-            and u.ClientToScreen(self.window, ctypes.byref(origin))
-            and (origin.x, origin.y, rect.right, rect.bottom) == (0, 0, 2560, 1440),
-            "Требуется клиент 2560×1440 на основном экране",
+            self.resolution is None or actual == self.resolution,
+            f"Выбрано {self.resolution}, фактический размер клиента {actual}",
         )
+        require(self.area in (None, area), "Игровое окно переместилось или изменило размер")
+        self.area = area
+        if self.resolution is None:
+            return
         require(
             not any(
                 u.GetAsyncKeyState(k) & 0x8000
@@ -150,11 +196,16 @@ class WindowsGame:
                 return
             time.sleep(min(0.025, left))
 
-    def frame(self):
+    def native_frame(self):
         self.check()
-        image = capture_region({"left": 0, "top": 0, "width": 2560, "height": 1440})
+        a = self.area
+        image = capture_region({"left": a.left, "top": a.top, "width": a.width, "height": a.height})
         self.check()
         return image
+
+    def frame(self):
+        image = self.native_frame()
+        return self.area.normalize(image)
 
     def cursor(self):
         pos = wintypes.POINT()
@@ -163,7 +214,7 @@ class WindowsGame:
 
     def clear_hover(self):
         self.check()
-        point = self.cursor()
+        point = self.area.reference_point(self.cursor())
         target = hover_exit(point)
         if point != target:
             self.move(target)
@@ -171,9 +222,11 @@ class WindowsGame:
 
     def move(self, p):
         self.check()
+        p = self.area.screen_point(p)
         last = self.cursor()
+        self.area.reference_point(last)
         started = time.monotonic()
-        for offset, point in cursor_path(last, p):
+        for offset, point in cursor_path(last, p, area=self.area):
             self.pause(started + offset / self.speed - time.monotonic())
             require(self.cursor() == last, "Курсор был перемещён во время движения")
             require(self.api.SetCursorPos(*point), "Не удалось переместить курсор")
@@ -190,7 +243,8 @@ class WindowsGame:
             self.api.keybd_event(17, scan, 0, 0)
             self.pause(0.045)
             require(
-                self.api.GetAsyncKeyState(17) & 0x8000 and self.cursor() == p,
+                self.api.GetAsyncKeyState(17) & 0x8000
+                and self.cursor() == self.area.screen_point(p),
                 "Ctrl или положение курсора не подтверждены",
             )
             self.press_mouse(False)
@@ -201,6 +255,7 @@ class WindowsGame:
 
     def click(self, p, right=False):
         self.move(p)
+        require(self.cursor() == self.area.screen_point(p), "Курсор был перемещён")
         self.press_mouse(right)
         self.pause(max(0.1, 0.24 / self.speed))
 

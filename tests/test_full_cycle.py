@@ -191,6 +191,37 @@ def runner(client, tmp_path, cfg=CFG, review=accept):
     return FullCycle(client, cfg, client, review, tmp_path / "trip.json")
 
 
+def test_single_heart_trial(tmp_path):
+    client = Client(0)
+    bot = runner(client, tmp_path)
+    with pytest.raises(SafetyError, match="сырое Сердце"):
+        bot.run_all(single_heart=True)
+    assert not bot.path.exists() and not client.visits
+    bot.path.write_bytes(b"existing")
+    with pytest.raises(SafetyError, match="сохранённую"):
+        bot.run_all(single_heart=True)
+    assert bot.path.read_bytes() == b"existing"
+    single = Client(3)
+    assert runner(single, tmp_path / "new").run_all(single_heart=True) == 1
+    assert len(single.destination) == 2 and single.reveals == 4
+    assert [p for p, item in single.source.items() if item[0] == "heart"] == STASH[13:15]
+
+
+def test_trial_resume_only_its_own_checkpoint(tmp_path):
+    client = Client(2)
+    cfg = replace(CFG, resolution="1920x1080")
+    bot = runner(client, tmp_path, cfg)
+    bot.start()
+    before = bot.path.read_bytes()
+    with pytest.raises(SafetyError, match="пробному циклу"):
+        bot.run_all(resume=True, single_heart=True)
+    assert bot.path.read_bytes() == before and not client.visits
+    bot.path.unlink()
+    bot.start(single_heart=True)
+    assert runner(client, tmp_path, cfg).run_all(resume=True, single_heart=True) == 1
+    assert client.source[STASH[13]] == ["heart", 0]
+
+
 @pytest.mark.parametrize("event", ["insert", "quick_insert", "reveal", "confirm"])
 def test_first_throw_waits_for_animation_without_repeating_clicks(tmp_path, monkeypatch, event):
     c = Client(2, 2)

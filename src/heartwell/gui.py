@@ -33,7 +33,16 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .batch import DESTINATION, INVENTORY, PROMPT_MODES, QUESTIONS, SOURCE, Settings
+from .batch import (
+    DESTINATION,
+    INVENTORY,
+    LIVE_RESOLUTION,
+    PROMPT_MODES,
+    QUESTIONS,
+    RESOLUTIONS,
+    SOURCE,
+    Settings,
+)
 from .editors import GridEditor, Preview, Priorities, Route, button, label, row, spin
 from .party import Trip
 
@@ -227,6 +236,13 @@ class MainWindow(QMainWindow):
         right.addWidget(self.mode)
         self.controls = QGroupBox("Режим работы")
         controls = QVBoxLayout(self.controls)
+        display = QFormLayout()
+        self.resolution = QComboBox()
+        for key, caption in RESOLUTIONS.items():
+            suffix = "" if key == LIVE_RESOLUTION else " · ожидает калибровки"
+            self.resolution.addItem(caption + suffix, key)
+        display.addRow("Разрешение игры", self.resolution)
+        controls.addLayout(display)
         modes = QHBoxLayout()
         self.prompt_group = QButtonGroup(self)
         for i, caption in enumerate(
@@ -257,6 +273,7 @@ class MainWindow(QMainWindow):
             )
         )
         self.start_btn = button("Запустить в игре", self.launch, "primary")
+        self.resolution.currentIndexChanged.connect(self.update_prompts)
         self.prompt_group.idClicked.connect(self.update_prompts)
         right.addWidget(self.start_btn)
         right.addLayout(
@@ -288,6 +305,11 @@ class MainWindow(QMainWindow):
             else "Запустить сразу · свои вопросы"
             if direct
             else "Запустить в игре"
+        )
+        if self.resolution.currentData() != LIVE_RESOLUTION:
+            self.start_btn.setText("Для запуска нужна калибровка разрешения")
+        self.start_btn.setEnabled(
+            self.process is None and self.resolution.currentData() == LIVE_RESOLUTION
         )
 
     def update_cost(self):
@@ -376,6 +398,7 @@ class MainWindow(QMainWindow):
             getattr(self, key).load(getattr(cfg, key))
         self.preview.invalidate()
         self.speed.setValue(round(cfg.speed * 10))
+        self.resolution.setCurrentIndex(self.resolution.findData(cfg.resolution))
         self.prompt_group.button(PROMPT_MODES.index(cfg.prompt_mode)).setChecked(True)
         for key, check in self.questions.items():
             check.setChecked(key in cfg.questions)
@@ -398,6 +421,7 @@ class MainWindow(QMainWindow):
             quick_well=self.quick.isChecked(),
             stop_on_shortage=self.strict.isChecked(),
             speed=self.speed.value() / 10,
+            resolution=self.resolution.currentData(),
             prompt_mode=PROMPT_MODES[self.prompt_group.checkedId()],
             questions=tuple(k for k, w in self.questions.items() if w.isChecked()),
             source_map=self.source_map.value(),
@@ -476,7 +500,7 @@ class MainWindow(QMainWindow):
             )
 
     def launch(self):
-        if self.process is not None:
+        if self.process is not None or self.resolution.currentData() != LIVE_RESOLUTION:
             return
         mode = self.mode.currentIndex()
         try:

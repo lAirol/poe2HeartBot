@@ -141,6 +141,21 @@ def test_launch_command():
     assert gui.live_args(0, False, "profile.json", custom=True)[-1] == "--custom"
 
 
+@pytest.mark.parametrize("size", ["1920x1080", "1920x1200", "2560x1600"])
+def test_resolution_preference_can_be_saved_before_calibration(panel, size):
+    assert panel.resolution.currentData() == "2560x1440"
+    panel.resolution.setCurrentIndex(panel.resolution.findData(size))
+    panel.prompt_group.button(1).click()
+    assert not panel.start_btn.isEnabled()
+    assert panel.save()
+    cfg = Settings.load(panel.config)
+    assert cfg.resolution == size
+    panel.resolution.setCurrentIndex(panel.resolution.findData("2560x1440"))
+    assert panel.start_btn.isEnabled()
+    panel.load(cfg)
+    assert panel.resolution.currentData() == size and not panel.start_btn.isEnabled()
+
+
 @pytest.mark.parametrize("index,flag", [(1, "--auto"), (2, "--custom")])
 def test_direct_launch_remembers_mode_and_speed(panel, monkeypatch, index, flag):
     def unexpected(*args):

@@ -1,11 +1,10 @@
 from dataclasses import replace
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
 
 from heartwell.batch import Settings, decide
-from heartwell.bot import Bot
+from heartwell.bot import TRANSFER_PARK, Bot
 from heartwell.catalog import load_catalog
 from heartwell.controller import SafetyError
 from heartwell.game_vision import BUTTON, FRAMES, PACK, STASH, WELL, GameVision, load_image
@@ -29,7 +28,7 @@ NORMAL = [offer(3), offer(8), offer(7)]
 
 
 def test_live_priorities():
-    cfg = Settings.load(Path("config/bot.json"))
+    cfg = replace(CFG, priority=[10, 56, 67, 49, 57, 59, 46])
     for ids, expected in [
         ([3, 21, 10], 2),
         ([49, 60, 56], 2),
@@ -214,6 +213,52 @@ def test_no_input_after_denial(eyes):
     with pytest.raises(SafetyError, match="Нет"):
         Bot(game, CFG, eyes).reveal(1)
     game.click.assert_not_called()
+
+
+@pytest.mark.parametrize("state", ["delayed", "highlight", "missed", "foreign", "occupied"])
+def test_stash_pickup_checked_before_deposit(eyes, state, tmp_path, monkeypatch):
+    before = read(21)
+    monkeypatch.chdir(tmp_path)
+    src, dst = PACK[2], STASH[1]
+
+    def paint(frame, point, pixels):
+        x, y = point
+        frame[y - 34 : y + 34, x - 34 : x + 34] = pixels
+
+    def icon(frame, point, template):
+        x, y = point
+        h, w = template.shape[:2]
+        frame[y : y + h, x : x + w] = template
+
+    paint(before, src, 0)
+    paint(before, dst, 0)
+    icon(before, (src[0] - 20, src[1] - 22), eyes.heart)
+    held = before.copy()
+    paint(held, src, 0 if state == "delayed" else 45)
+    if state in ("highlight", "occupied", "foreign"):
+        icon(held, TRANSFER_PARK, eyes.omen if state == "foreign" else eyes.heart)
+    if state == "occupied":
+        icon(held, (dst[0] - 20, dst[1] - 22), eyes.heart)
+    after = before.copy()
+    paint(after, src, 0)
+    icon(after, (dst[0] - 20, dst[1] - 22), eyes.heart)
+    game = Mock()
+    game.frame.side_effect = (
+        [before, before, held, after]
+        if state in ("delayed", "highlight")
+        else [before] + [held] * 7
+    )
+    bot = Bot(game, CFG, eyes)
+    if state in ("delayed", "highlight"):
+        bot.transfer(src, dst, "heart", "stash")
+        assert [c.args for c in game.click.call_args_list] == [(src,), (dst,)]
+        game.pause.assert_called_once_with(0.2)
+    else:
+        with pytest.raises(SafetyError, match="Взятие предмета не подтверждено"):
+            bot.transfer(src, dst, "heart", "stash")
+        game.click.assert_called_once_with(src)
+        assert (tmp_path / "logs/last-pickup-error.png").is_file()
+    game.move.assert_called_once_with(TRANSFER_PARK)
 
 
 def test_tooltip_retry_waits_for_current_stage_without_clicking():

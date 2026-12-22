@@ -4,6 +4,7 @@ from unittest.mock import Mock
 import pytest
 
 from heartwell.controller import SafetyError
+from heartwell.display import REFERENCE, ClientArea
 from heartwell.windows import WindowsGame, cursor_path, hover_exit
 
 
@@ -35,6 +36,7 @@ def test_curve_and_short_moves():
 
 def test_interrupted_move_does_not_click():
     game = WindowsGame.__new__(WindowsGame)
+    game.area = ClientArea(0, 0, *REFERENCE)
     game.api = Mock()
     game.check = game.pause = Mock()
     game.cursor = Mock(side_effect=[(0, 0), (0, 0), (20, 550)])

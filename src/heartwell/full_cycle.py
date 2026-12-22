@@ -47,7 +47,7 @@ class FullCycle(Bot):
     def save(self):
         self.trip.save(self.path)
 
-    def start(self):
+    def start(self, *, single_heart=False):
         if self.v.panel(self.game.frame()) == "field":
             self.open_panel("stash")
         output = self.tab(True)
@@ -57,7 +57,14 @@ class FullCycle(Bot):
             not self.v.cells(frame, self.hearts, "heart"),
             "Уберите Сердца из рабочей зоны инвентаря",
         )
-        count = len(self.v.cells(frame, self.raw, "heart"))
+        raw = self.v.cells(frame, self.raw, "heart")
+        trial_slot = None
+        if single_heart:
+            require(raw, "Для калибровки нужно сырое Сердце в исходной рабочей зоне")
+            raw = raw[:1]
+            self.raw = raw
+            trial_slot = STASH.index(raw[0])
+        count = len(raw)
         require(capacity >= count, f"Нужно {count} мест для готовых Сердец, свободно {capacity}")
         self.trip = Trip(
             self.cfg.source,
@@ -65,6 +72,7 @@ class FullCycle(Bot):
             count,
             self.cfg.reroll_first,
             layout=self.cfg.layout,
+            trial_source_slot=trial_slot,
         )
         if not count:
             logger.info("В рабочей зоне нет Сердец. Новая партия не создана.")
@@ -398,12 +406,21 @@ class FullCycle(Bot):
             checkpoint=self.waypoint,
         )
 
-    def run_all(self, resume=False):
-        self.clear()
+    def run_all(self, resume=False, *, single_heart=False):
+        if single_heart and not resume:
+            require(not self.path.exists(), "Сначала завершите сохранённую партию")
         if resume:
             self.trip = Trip.read(self.path, self.cfg)
-        else:
-            self.start()
+            if single_heart:
+                require(
+                    self.trip.trial_source_slot is not None,
+                    "Сохранение не относится к пробному циклу",
+                )
+            if self.trip.trial_source_slot is not None:
+                self.raw = [STASH[self.trip.trial_source_slot]]
+        self.clear()
+        if not resume:
+            self.start(single_heart=single_heart)
             if not self.trip.remaining:
                 return 0
         total = self.trip.remaining
